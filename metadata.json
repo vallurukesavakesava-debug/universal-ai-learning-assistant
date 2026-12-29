@@ -1,0 +1,6 @@
+{
+  "name": "Universal AI Learning Assistant",
+  "description": "Learn Anything. Understand Everything. In Your Language. All-in-one AI study studio converting videos, PDFs, documents, images, slides, websites, and audio into summaries, assignments, notes, quizzes, mind maps, presentations, and natural speech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

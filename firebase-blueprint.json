@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile and preferences, strictly accessible only by the owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "defaultLevel": {
+          "type": "string",
+          "enum": ["simple", "intermediate", "advanced"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "createdAt": {
+          "type": "timestamp"
+        },
+        "updatedAt": {
+          "type": "timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "defaultLevel",
+        "theme",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedStudyItem": {
+      "title": "SavedStudyItem",
+      "description": "A saved summary, assignment, study note, quiz, flashcard deck, mind map, presentation, audio log, uploaded document record, or AI tool output.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "summary",
+            "assignment",
+            "note",
+            "quiz",
+            "flashcards",
+            "mindmap",
+            "presentation",
+            "audio",
+            "tool",
+            "upload"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "youtube",
+            "video_url",
+            "pdf",
+            "docx",
+            "pptx",
+            "txt",
+            "image",
+            "text",
+            "website",
+            "audio",
+            "topic"
+          ]
+        },
+        "sourceLabel": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "toolType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags"
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "timestamp"
+        },
+        "updatedAt": {
+          "type": "timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "title",
+        "subtitle",
+        "sourceType",
+        "sourceLabel",
+        "language",
+        "toolType",
+        "content",
+        "tags",
+        "isFavorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SearchHistoryEntry": {
+      "title": "SearchHistoryEntry",
+      "description": "A recorded search or input history item belonging strictly to the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "youtube",
+            "video_url",
+            "pdf",
+            "docx",
+            "pptx",
+            "txt",
+            "image",
+            "text",
+            "website",
+            "audio",
+            "topic"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "timestamp"
+        }
+      },
+      "required": ["ownerId", "query", "sourceType", "language", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and learning preferences."
+    },
+    "/users/{userId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/SavedStudyItem" },
+      "description": "User-owned saved summaries, assignments, notes, quizzes, audio logs, uploads, and study artifacts."
+    },
+    "/users/{userId}/searchHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/SearchHistoryEntry" },
+      "description": "User-owned search and study input history."
+    }
+  }
+}
